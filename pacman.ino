@@ -10,7 +10,6 @@
 
 #include "config.h"
 #include "screen.h"
-#include "kbd_inputs.h"
 #include "io.h"
 
 Memory memory;
@@ -28,10 +27,18 @@ prom f6(rom6f, sizeof(rom6f));
 prom h6(rom6h, sizeof(rom6h));
 prom j6(rom6j, sizeof(rom6j));
 
-KbdInputs inputs;
-ps2_raw_kbd kbd(inputs);
+#if defined(USE_SNES)
+#include <snes.h>
+#include "snes_switches.h"
+SNES snes_controller;
+SnesSwitches switches(snes_controller);
+#else
+#include "kbd_switches.h"
+KbdSwitches switches;
+ps2_raw_kbd kbd(switches);
+#endif
 Screen screen(memory);
-IO io(screen, inputs);
+IO io(screen, switches);
 
 void setup(void) {
 
@@ -54,6 +61,10 @@ void setup(void) {
 	memory.put(pages[1], 0x4c00);
 	memory.put(io, 0x5000);
 
+#if defined(USE_SNES)
+	snes_controller.begin();
+	machine.register_pollable(switches);
+#else
 	kbd.begin();
 	kbd.register_fnkey_handler([](uint16_t fn) {
 		switch (fn) {
@@ -65,17 +76,20 @@ void setup(void) {
 			break;
 		case F7:
 			serial_restore(Serial);
-			inputs.pause();
+			switches.pause();
 			screen.redraw();
 			break;
 		}
 	});
 
 	machine.register_pollable(kbd);
+#endif
 
 	machine.register_reset_handler([](bool) {
+#if !defined(USE_SNES)
 		kbd.reset();
-		inputs.reset();
+#endif
+		switches.reset();
 		screen.begin();
 	});
 	machine.reset();
@@ -83,5 +97,5 @@ void setup(void) {
 
 void loop(void) {
 
-	machine.run(inputs.is_paused()? CLK_STOPPED: CLK_SPEED_HZ);
+	machine.run(switches.is_paused()? CLK_STOPPED: CLK_SPEED_HZ);
 }

@@ -1,17 +1,27 @@
-#include "kbd_inputs.h"
+#define P1_START	PS2_KEY_1
+#define P2_START	PS2_KEY_2
+#define COIN		PS2_KEY_3
+#define PAUSE		PS2_SPACE
 
-void KbdInputs::down(uint16_t scan) {
+#define KBD_LEFT	PS2_KEYPAD_4
+#define KBD_RIGHT	PS2_KEYPAD_6
+#define KBD_UP		PS2_KEYPAD_8
+#define KBD_DOWN	PS2_KEYPAD_2
+
+#include "kbd_switches.h"
+
+void KbdSwitches::down(uint16_t scan) {
 	switch (ps2_key(scan)) {
-	case KEY_UP:
+	case KBD_UP:
 		_up = false;
 		break;
-	case KEY_DOWN:
+	case KBD_DOWN:
 		_down = false;
 		break;
-	case KEY_LEFT:
+	case KBD_LEFT:
 		_left = false;
 		break;
-	case KEY_RIGHT:
+	case KBD_RIGHT:
 		_right = false;
 		break;
 	case P1_START:
@@ -26,18 +36,18 @@ void KbdInputs::down(uint16_t scan) {
 	}
 }
 
-void KbdInputs::up(uint16_t scan) {
+void KbdSwitches::up(uint16_t scan) {
 	switch (ps2_key(scan)) {
-	case KEY_UP:
+	case KBD_UP:
 		_up = true;
 		break;
-	case KEY_DOWN:
+	case KBD_DOWN:
 		_down = true;
 		break;
-	case KEY_LEFT:
+	case KBD_LEFT:
 		_left = true;
 		break;
-	case KEY_RIGHT:
+	case KBD_RIGHT:
 		_right = true;
 		break;
 	case P1_START:
