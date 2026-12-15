@@ -1,3 +1,13 @@
+#define P1_START	PS2_KEY_1
+#define P2_START	PS2_KEY_2
+#define COIN		PS2_KEY_3
+#define PAUSE		PS2_SPACE
+
+#define KBD_LEFT	PS2_KEYPAD_4
+#define KBD_RIGHT	PS2_KEYPAD_6
+#define KBD_UP		PS2_KEYPAD_8
+#define KBD_DOWN	PS2_KEYPAD_2
+
 #include "kbd_switches.h"
 
 void KbdSwitches::down(uint16_t scan) {
