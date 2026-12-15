@@ -1,5 +1,4 @@
-Pac Man
-========
+# Pac Man
 
 Pacman emulation with help from...
 
@@ -10,15 +9,24 @@ guide](http://www.lomont.org/Software/Games/PacMan/PacmanEmulation.pdf).
 
 There is a commented disassembly [here](http://cubeman.org/arcade-source/pacman.asm).
 
-Keyboard
---------
+If the build defines `USE_SNES`, a SNES controller may be used, otherwise a PS/2
+keyboard is required.
 
-This emulation requires a PS/2 keyboard:
-- 1: One-player start
-- 2: Two-player start
-- 3: Coin
+## PS/2 Keyboard
+
+- `1`: One-player start
+- `2`: Two-player start
+- `3`: Coin
 - Arrow keys: Up, down, left, right
-- Space: Pause
-- F1: Reset
-- F6: Checkpoint (to Serial Port)
-- F7: Restore (from Serial Port)
+- `Space`: Pause
+- `F1`: Reset
+- `F6`: Checkpoint (to Serial Port)
+- `F7`: Restore (from Serial Port)
+
+## SNES
+
+- `START`: One-player start
+- `Y`: Two-player start
+- `X`: Coin
+- `Up`, `Down`, `Left`, `Right`
+- `SELECT`: Pause
